@@ -41,7 +41,7 @@ export default function HomePage() {
           </div>
 
           {/* TALL ARCHITECTURAL ARCH OUTLINED IN ORANGE */}
-          <div className="hero-enter-delay-3 lg:col-span-4 flex justify-start lg:justify-end">
+          <div className="hero-enter-delay-3 lg:col-span-4 flex justify-start lg:justify-end lg:mb-[80px]">
             <Link
               href="/process"
               className="group relative flex h-[340px] w-full max-w-[270px] flex-col items-center justify-between rounded-t-[150px] border-2 border-orange px-8 pb-10 pt-16 text-center transition-colors duration-300 hover:bg-orange/10 sm:h-[390px]"
