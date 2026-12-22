@@ -156,15 +156,48 @@ body {
 /* Scroll-triggered reveal */
 .reveal-base {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(26px);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Smooth staggered entrance when filtering Work items */
+@keyframes workItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.work-item-enter {
+  animation: workItemEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle editorial title reveal on hover */
+.work-title-link {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(#FF6B2C, #FF6B2C);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-size 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-title-link:hover,
+.group:hover .work-title-link {
+  background-size: 100% 2px;
 }
 
 /* Subtle editorial underline hover */
@@ -201,7 +234,8 @@ body {
   .hero-enter,
   .hero-enter-delay-1,
   .hero-enter-delay-2,
-  .hero-enter-delay-3 {
+  .hero-enter-delay-3,
+  .work-item-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

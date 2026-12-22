@@ -1,11 +1,9 @@
 export type WorkCategory =
-  | "Website Design"
-  | "Website Development"
-  | "E-commerce"
-  | "Branding and Identity"
-  | "Web Applications"
-  | "SaaS and Digital Products"
-  | "Creative and Interactive Experiences";
+  | "Interior & Architecture"
+  | "E-commerce & Product"
+  | "Hospitality & Dining"
+  | "Services & Wellness"
+  | "Creative & Portfolio";
 
 export interface WorkProject {
   id: string;
@@ -15,21 +13,18 @@ export interface WorkProject {
   displayUrl: string;
   industry: string;
   category: WorkCategory;
-  designStyle: string;
-  image?: string;
+  image: string;
   description: string;
-  notableFeatures: string;
-  interactionHighlights: string;
-  location?: string;
+  highlights: string[];
 }
 
 export const WORK_CATEGORIES: Array<"All" | WorkCategory> = [
   "All",
-  "Website Design",
-  "Website Development",
-  "E-commerce",
-  "Branding and Identity",
-  "Creative and Interactive Experiences",
+  "Interior & Architecture",
+  "E-commerce & Product",
+  "Hospitality & Dining",
+  "Services & Wellness",
+  "Creative & Portfolio",
 ];
 
 export const WORK_PROJECTS: WorkProject[] = [
@@ -37,305 +32,289 @@ export const WORK_PROJECTS: WorkProject[] = [
     id: "haadad-studio",
     index: "01",
     name: "Haadad Studio",
-    url: "https://www.haadaddesign.com/",
+    url: "https://haadaddesign.com",
     displayUrl: "haadaddesign.com",
-    industry: "Interior design and renovation",
-    location: "Lagos",
-    category: "Creative and Interactive Experiences",
-    designStyle: "Warm, dark editorial with a cinematic photo mosaic",
+    industry: "Interior Design and Renovation",
+    category: "Interior & Architecture",
     image: "/work/haadad-studio.png",
     description:
-      "A warm, dark editorial website built around a tiled photo mosaic behind a cream and terracotta serif headline with numbered chapter navigation.",
-    notableFeatures:
-      "Tiled project and site photography behind serif display type, paired with small-caps location labels.",
-    interactionHighlights:
-      "Numbered 00 to 05 chapter slider with arrow controls, a 3D Space navigation item and smooth scrolling.",
+      "Warm, dark editorial interior design website built around a tiled photo mosaic behind a cream and terracotta serif headline.",
+    highlights: [
+      "Numbered 00 to 05 chapter slider",
+      "Tiled project and site mosaic hero",
+      "Dedicated 3D Space navigation path",
+    ],
   },
   {
     id: "gee-interior",
     index: "02",
     name: "Gee Interior",
-    url: "https://geeinterior.com/",
+    url: "https://geeinterior.com",
     displayUrl: "geeinterior.com",
-    industry: "Interior design",
-    location: "Lagos",
-    category: "Website Design",
-    designStyle: "Deep navy luxury with expressive mixed typography",
+    industry: "Interior Design",
+    category: "Interior & Architecture",
     image: "/work/gee-interior.png",
     description:
-      "An interior design presentation combining solid serif, gold outline and italic accents with a framed hero photograph over a subtle dot-grid backdrop.",
-    notableFeatures:
-      "Stacked mixed-type hero headline, gold-framed project photograph and restrained grid texture.",
-    interactionHighlights:
-      "Direct path across Portfolio, Services and Process with a single persistent consultation call to action.",
-  },
-  {
-    id: "studio-dado",
-    index: "03",
-    name: "Studio DADO",
-    url: "https://www.studiodado.com/",
-    displayUrl: "studiodado.com",
-    industry: "Hospitality interior design",
-    location: "Miami",
-    category: "Branding and Identity",
-    designStyle: "Soft, earthy minimalism",
-    image: "/work/studio-dado.png",
-    description:
-      "A story-led hospitality interior design website pairing calm earthy minimalism with project tagging across guestrooms, spas and public spaces.",
-    notableFeatures:
-      "Branded monogram intro screen, manifesto headline and space-type project categorisation.",
-    interactionHighlights:
-      "Animated intro transition leading into a narrative homepage layout.",
-  },
-  {
-    id: "lpas",
-    index: "04",
-    name: "LPAS Architecture + Interiors",
-    url: "https://lpas.com/",
-    displayUrl: "lpas.com",
-    industry: "Architecture",
-    location: "Sacramento and Oakland",
-    category: "Website Development",
-    designStyle: "Clean, process-driven corporate",
-    image: "/work/lpas.png",
-    description:
-      "A structured architecture and interiors platform featuring a sector carousel, category project counts and a concise process statement.",
-    notableFeatures:
-      "Sector carousel spanning housing to commercial work alongside visible project counts per category.",
-    interactionHighlights:
-      "Device-aware exploration prompts and scroll-driven sector reveals.",
-  },
-  {
-    id: "studio-rhe",
-    index: "05",
-    name: "Studio RHE",
-    url: "https://studiorhe.com/",
-    displayUrl: "studiorhe.com",
-    industry: "Architecture",
-    location: "London",
-    category: "Creative and Interactive Experiences",
-    designStyle: "Bold, confident architectural editorial",
-    image: "/work/studio-rhe.png",
-    description:
-      "An architectural editorial experience anchored by oversized project panels, a percentage preloader counter and a dedicated Journal section.",
-    notableFeatures:
-      "Heritage counter intro, large-format project panels and integrated studio journal.",
-    interactionHighlights:
-      "Percentage preloader transitioning into large image reveals across featured projects.",
-  },
-  {
-    id: "oh-les-fleurs",
-    index: "06",
-    name: "Oh les Fleurs !",
-    url: "https://www.ohlesfleurs.com/",
-    displayUrl: "ohlesfleurs.com",
-    industry: "Florist",
-    location: "Lille, France",
-    category: "E-commerce",
-    designStyle: "Fresh, colourful artisan e-commerce",
-    image: "/work/oh-les-fleurs.png",
-    description:
-      "An artisan online florist balancing poetic editorial storytelling with seasonal bouquet edits, plant browsing and direct local ordering.",
-    notableFeatures:
-      "Seasonal bouquet collections, plant section and craft story detailing florist practice.",
-    interactionHighlights:
-      "Working storefront supporting bouquet size and pricing variations with rapid local delivery options.",
-  },
-  {
-    id: "gosha",
-    index: "07",
-    name: "goshá",
-    url: "https://goshaflowers.com/",
-    displayUrl: "goshaflowers.com",
-    industry: "Luxury florist",
-    location: "Dubai",
-    category: "E-commerce",
-    designStyle: "Poetic, lowercase art-gallery aesthetic",
-    image: "/work/gosha.png",
-    description:
-      "A floral design storefront shaped by an all-lowercase editorial voice and numbered seasonal edits covering flowers, candles and objects.",
-    notableFeatures:
-      "Lowercase typographic voice with numbered edits functioning as primary navigation.",
-    interactionHighlights:
-      "Online shop supporting same-day delivery across curated floral and object collections.",
-  },
-  {
-    id: "ombia-studio",
-    index: "08",
-    name: "Ōmbia Studio",
-    url: "https://ombiastudio.com/",
-    displayUrl: "ombiastudio.com",
-    industry: "Ceramics and furniture studio",
-    location: "Los Angeles",
-    category: "Branding and Identity",
-    designStyle: "Gallery-like, museum-catalogue minimalism",
-    image: "/work/ombia-studio.png",
-    description:
-      "A sparse catalogue-style presentation treating handmade ceramics and furniture like museum plates with numbered labels and exact dimensions.",
-    notableFeatures:
-      "Figure-numbered product labels paired with concise dimensional specifications.",
-    interactionHighlights:
-      "Line-drawn intro animation resolving into an uncluttered product index.",
-  },
-  {
-    id: "post-familiar",
-    index: "09",
-    name: "Post Familiar Wine",
-    url: "https://postfamiliar.com/",
-    displayUrl: "postfamiliar.com",
-    industry: "Independent winery",
-    location: "Portland, Oregon",
-    category: "Branding and Identity",
-    designStyle: "Playful type-led packaging aesthetic",
-    image: "/work/post-familiar.png",
-    description:
-      "A distinctive type-led winery storefront using bracketed copy, rotating brand values and a seasonal release shop with club sign-up.",
-    notableFeatures:
-      "Bracketed typographic headlines, rotating descriptive keywords and press quote strip.",
-    interactionHighlights:
-      "Opening screen leading directly into seasonal wine drops and club membership.",
-  },
-  {
-    id: "finca-ses-talaioles",
-    index: "10",
-    name: "Finca Ses Talaioles",
-    url: "https://sestalaioles.com/",
-    displayUrl: "sestalaioles.com",
-    industry: "Family winery",
-    location: "Mallorca",
-    category: "E-commerce",
-    designStyle: "Sun-washed Mediterranean storytelling",
-    image: "/work/finca-ses-talaioles.png",
-    description:
-      "A Mediterranean winery website combining family heritage storytelling and chaptered wine collections with an integrated retail cart.",
-    notableFeatures:
-      "Editorial hero framing, family quote and numbered wine-line chapters.",
-    interactionHighlights:
-      "Integrated cart featuring per-litre pricing details and age verification notice.",
+      "Deep navy luxury interior design website pairing expressive mixed serif and italic display typography with a framed hero photograph.",
+    highlights: [
+      "Expressive solid, outline and italic headline",
+      "Framed living room hero photography",
+      "Direct consultation call to action",
+    ],
   },
   {
     id: "ceremony-coffee",
-    index: "11",
-    name: "Ceremony Coffee Roasters",
-    url: "https://ceremonycoffee.com/",
+    index: "03",
+    name: "Ceremony Coffee",
+    url: "https://ceremonycoffee.com",
     displayUrl: "ceremonycoffee.com",
-    industry: "Specialty coffee roaster and cafés",
-    location: "Annapolis, MD",
-    category: "E-commerce",
-    designStyle: "Bright, friendly product-led",
+    industry: "Coffee and E-commerce",
+    category: "E-commerce & Product",
+    image: "/work/ceremony-coffee.png",
     description:
-      "A product-focused specialty coffee storefront bringing origin notes, flavour profiles, subscriptions, pickup ordering and wholesale paths together.",
-    notableFeatures:
-      "Coffee cards highlighting origin and tasting notes beneath a seasonal hero.",
-    interactionHighlights:
-      "Quick Add controls alongside subscribe-and-save, order-ahead pickup and wholesale journeys.",
+      "Specialty coffee roaster and café storefront combining seasonal product storytelling, origin tasting notes and online ordering paths.",
+    highlights: [
+      "Origin and flavour-note coffee cards",
+      "Quick Add and subscription journeys",
+      "Pickup and wholesale navigation",
+    ],
   },
   {
     id: "porem-barbershop",
-    index: "12",
+    index: "04",
     name: "Porem Barbershop",
-    url: "https://www.porembarbershop.nl/",
+    url: "https://porembarbershop.nl",
     displayUrl: "porembarbershop.nl",
-    industry: "Barbershop",
-    location: "Amsterdam",
-    category: "Website Design",
-    designStyle: "Street-photo hero with a dark UI card",
+    industry: "Barbershop and Professional Services",
+    category: "Services & Wellness",
     image: "/work/porem-barbershop.png",
     description:
-      "A conversion-focused local service website placing transparent pricing, live opening status and review signals directly above the fold.",
-    notableFeatures:
-      "Hero pricing display, Google review badge and live open status indicator.",
-    interactionHighlights:
-      "Two-tap booking widget for selecting location and treatment connected to Fresha.",
+      "Conversion-focused barbershop website featuring street-level hero photography, transparent pricing and a two-tap booking card above the fold.",
+    highlights: [
+      "Above-the-fold location and treatment picker",
+      "Live open status and review badge",
+      "Clear pricing right beside booking",
+    ],
   },
   {
-    id: "qissa",
+    id: "sweety-ice-cream",
+    index: "05",
+    name: "Sweety Ice Cream",
+    url: "https://sweetyicecream.com",
+    displayUrl: "sweetyicecream.com",
+    industry: "Food and E-commerce",
+    category: "E-commerce & Product",
+    image: "/work/sweety-ice-cream.png",
+    description:
+      "Playful, vibrant family-made mochi ice cream storefront framed by bold close-up product photography and crisp cobalt-blue retail navigation.",
+    highlights: [
+      "Full-bleed textured dessert photography",
+      "Central scalloped Shop Now badge",
+      "Clean Flavors, Story and Locations navigation",
+    ],
+  },
+  {
+    id: "pxr",
+    index: "06",
+    name: "PXR",
+    url: "https://pxr.law",
+    displayUrl: "pxr.law",
+    industry: "Legal and Professional Services",
+    category: "Services & Wellness",
+    image: "/work/pxr.png",
+    description:
+      "Contemporary legal advisory website pairing generous off-white space, oversized grotesque typography and soft highlighted headline accents.",
+    highlights: [
+      "Minimalist editorial headline composition",
+      "Restrained pill-outlined emphasis keyword",
+      "Uncluttered navigation and corner menu trigger",
+    ],
+  },
+  {
+    id: "inner-flow-studio",
+    index: "07",
+    name: "Inner Flow Studio",
+    url: "https://innerflow.es",
+    displayUrl: "innerflow.es",
+    industry: "Fitness and Wellness",
+    category: "Services & Wellness",
+    image: "/work/inner-flow-studio.png",
+    description:
+      "Barcelona gym and spa experience uniting atmospheric motion photography with clear pathways for Studio, Lifestyle, Timetable and Spa Treatments.",
+    highlights: [
+      "Live Barcelona time display",
+      "Pill navigation for Packs and Join Now",
+      "Dual Studio and Lifestyle entry links",
+    ],
+  },
+  {
+    id: "krisztian-eder",
+    index: "08",
+    name: "Studio Krisztián Éder",
+    url: "https://krisztianeder.com",
+    displayUrl: "krisztianeder.com",
+    industry: "Photography and Creative Portfolio",
+    category: "Creative & Portfolio",
+    image: "/work/krisztian-eder.png",
+    description:
+      "Ultra-minimal photographic portfolio anchored by numbered editorial plates, crisp serif contact details and expansive white gallery pacing.",
+    highlights: [
+      "Numbered vertical index (01 to 05)",
+      "Selection, Archive and Editions structure",
+      "Stark editorial negative space",
+    ],
+  },
+  {
+    id: "dix-hectares",
+    index: "09",
+    name: "Dix Hectares",
+    url: "https://dixhectares.com",
+    displayUrl: "dixhectares.com",
+    industry: "Skincare and E-commerce",
+    category: "E-commerce & Product",
+    image: "/work/dix-hectares.png",
+    description:
+      "Botanical skincare website crafted around sunlit estate photography, warm terracotta accents and an oversized classical serif wordmark.",
+    highlights: [
+      "Full-bleed portrait hero with soft lighting",
+      "Oversized bottom-edge serif logotype",
+      "Quiet Menu and Bag retail frame",
+    ],
+  },
+  {
+    id: "double-dimanche",
+    index: "10",
+    name: "Double Dimanche",
+    url: "https://doubledimanche.fr",
+    displayUrl: "doubledimanche.fr",
+    industry: "Restaurant and Hospitality",
+    category: "Hospitality & Dining",
+    image: "/work/double-dimanche.png",
+    description:
+      "Bold editorial restaurant website framing coastal photography between oversized black display lettering on a calm warm off-white canvas.",
+    highlights: [
+      "Monumental split display wordmark",
+      "Centered portrait coastal photograph",
+      "Clean pill buttons for Reserve and Privatise",
+    ],
+  },
+  {
+    id: "hotel-bella-grande",
+    index: "11",
+    name: "Hotel Bella Grande",
+    url: "https://hotelbellagrande.com",
+    displayUrl: "hotelbellagrande.com",
+    industry: "Hospitality and Hotels",
+    category: "Hospitality & Dining",
+    image: "/work/hotel-bella-grande.png",
+    description:
+      "Boutique Copenhagen hotel experience pairing architectural facade photography, classical sculptural imagery and understated booking navigation.",
+    highlights: [
+      "Warm architectural hero photography",
+      "Centered classical emblem and minimal bar",
+      "Direct Menu and Book controls",
+    ],
+  },
+  {
+    id: "scullion-architects",
+    index: "12",
+    name: "Scullion Architects",
+    url: "https://scullion.ie",
+    displayUrl: "scullion.ie",
+    industry: "Architecture",
+    category: "Interior & Architecture",
+    image: "/work/scullion-architects.png",
+    description:
+      "Minimalist Irish architecture practice presenting residential extensions and spatial studies inside a layered gallery grid against deep black.",
+    highlights: [
+      "Layered multi-frame architectural project cards",
+      "Stark high-contrast gallery composition",
+      "Direct Discuss Your Project enquiry button",
+    ],
+  },
+  {
+    id: "hard-sun",
     index: "13",
-    name: "Qissa – A Tale of Food",
-    url: "https://www.qissa.co.uk/",
-    displayUrl: "qissa.co.uk",
-    industry: "Indian restaurant",
-    location: "Sevenoaks, Kent",
-    category: "Creative and Interactive Experiences",
-    designStyle: "Midnight-navy and gold fine dining",
-    image: "/work/qissa.png",
+    name: "Hard Sun",
+    url: "https://www.hardsun.com",
+    displayUrl: "hardsun.com",
+    industry: "Skincare and E-commerce",
+    category: "E-commerce & Product",
+    image: "/work/hard-sun.png",
     description:
-      "A fine-dining website pairing deep navy and gold accents with narrative scroll chapters, clear reservation actions and a course-by-course menu explorer.",
-    notableFeatures:
-      "Gold reservation calls to action, story-led scroll cue and atmospheric dining imagery.",
-    interactionHighlights:
-      "Narrative scroll progression leading into an interactive course-by-course menu view.",
+      "Editorial mineral SPF skincare storefront pairing tactile texture photography, clinical ingredient transparency and an interactive skin-tone switcher.",
+    highlights: [
+      "Split product and editorial portrait layout",
+      "Interactive skin-tone shade selector (VL / L / M)",
+      "Persistent Add to Bag bar with live price",
+    ],
   },
   {
-    id: "casa-momo",
+    id: "mala-project",
     index: "14",
-    name: "Casa Momo",
-    url: "https://www.casamomo.at/",
-    displayUrl: "casamomo.at",
-    industry: "Boutique holiday apartments",
-    location: "Graz, Austria",
-    category: "Website Design",
-    designStyle: "Warm, characterful typographic",
-    image: "/work/casa-momo.png",
+    name: "Málà Project",
+    url: "https://malaproject.com",
+    displayUrl: "malaproject.com",
+    industry: "Restaurant and Hospitality",
+    category: "Hospitality & Dining",
+    image: "/work/mala-project.png",
     description:
-      "A boutique apartment website pairing custom display typography with clear room dimensions, guest capacities and a personal host introduction.",
-    notableFeatures:
-      "Named apartment listings showing size and capacity alongside a warm host profile.",
-    interactionHighlights:
-      "Animated letter-stagger typographic accents across primary booking prompts.",
+      "Vibrant bilingual restaurant website combining expressive Chinese calligraphy, playful colour contrast and clear ordering and reservation links.",
+    highlights: [
+      "Bilingual English and Chinese navigation",
+      "Expressive animated brand visual hero",
+      "Direct Order, Reserve and Cater pathways",
+    ],
   },
   {
-    id: "pale-hall",
+    id: "jakobsen-copenhagen",
     index: "15",
-    name: "Palé Hall",
-    url: "https://palehall.co.uk/",
-    displayUrl: "palehall.co.uk",
-    industry: "Country-house hotel",
-    location: "Snowdonia, Wales",
-    category: "Website Design",
-    designStyle: "Quiet heritage luxury",
-    image: "/work/pale-hall.png",
+    name: "Jakobsen Copenhagen",
+    url: "https://jakobsencopenhagen.com",
+    displayUrl: "jakobsencopenhagen.com",
+    industry: "Furniture and Product Design",
+    category: "E-commerce & Product",
+    image: "/work/jakobsen-copenhagen.png",
     description:
-      "A calm heritage hotel experience organised cleanly around Stay, Dine and Explore paths, showcasing estate experiences alongside direct booking.",
-    notableFeatures:
-      "Three-pillar navigation with editorial descriptions of estate experiences.",
-    interactionHighlights:
-      "Measured pacing with clear, distraction-free reservation pathways.",
+      "Copenhagen furniture and product design website anchored by warm lifestyle photography, Scandinavian restraint and a simple multilingual header.",
+    highlights: [
+      "Full-bleed interior studio photography",
+      "Products, Retailers and Stories navigation",
+      "Clean EN / DE language toggle",
+    ],
   },
   {
-    id: "moke-valley",
+    id: "cenee",
     index: "16",
-    name: "Moke Valley",
-    url: "https://mokevalley.co.nz/",
-    displayUrl: "mokevalley.co.nz",
-    industry: "Single-cabin retreat",
-    location: "Queenstown, New Zealand",
-    category: "Website Design",
-    designStyle: "Split-screen, nature-cut-out collage",
-    image: "/work/moke-valley.png",
+    name: "Cénée",
+    url: "https://www.cenee-paris.com/en",
+    displayUrl: "cenee-paris.com",
+    industry: "Beauty and Cosmetics",
+    category: "E-commerce & Product",
+    image: "/work/cenee.png",
     description:
-      "A distinctive split-screen retreat website pairing organic cropped landscape imagery with calm earth tones and concise cabin specifications.",
-    notableFeatures:
-      "Organic cropped photography beside an olive panel and concise headline copy.",
-    interactionHighlights:
-      "Split-screen layout with minimal navigation leading directly to cabin details.",
+      "Dermo-active beauty flagship uniting split full-bleed portrait and product photography with delicate serif typography and understated French retail navigation.",
+    highlights: [
+      "Split full-bleed beauty and still-life hero",
+      "Centered serif logotype over dual imagery",
+      "Clean Face, Eyes, Lips and Nails navigation",
+    ],
   },
   {
-    id: "sakai-kids-dental",
+    id: "grapa-studio",
     index: "17",
-    name: "Sakai Kids Dental Clinic",
-    url: "https://sakai-kids-dc.com/",
-    displayUrl: "sakai-kids-dc.com",
-    industry: "Children's dental clinic",
-    location: "Inazawa, Japan",
-    category: "Website Design",
-    designStyle: "Playful, gentle and family-friendly",
-    image: "/work/sakai-kids-dental.png",
+    name: "Grapa Studio",
+    url: "https://studiograpa.com",
+    displayUrl: "studiograpa.com",
+    industry: "Interior Design and Architecture",
+    category: "Interior & Architecture",
+    image: "/work/grapa-studio.png",
     description:
-      "A warm healthcare website designed specifically for young patients and parents using soft organic masks, gentle colour accents and vertical Japanese typography.",
-    notableFeatures:
-      "Cloud-shaped photo masks, playful illustration touches and vertical editorial text.",
-    interactionHighlights:
-      "Numbered slide indicators paired with soft animated content reveals.",
+      "Warm, serene interior architecture website using full-bleed residential photography, delicate inline navigation and subtle slide counters.",
+    highlights: [
+      "Full-bleed residential photography slider",
+      "Integrated horizontal navigation across the hero",
+      "PT / EN toggle and slide counter (2 / 3)",
+    ],
   },
 ];

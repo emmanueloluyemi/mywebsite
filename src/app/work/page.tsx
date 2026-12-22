@@ -23,7 +23,7 @@ export default function WorkPage() {
             Work
           </h1>
           <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
-            A dedicated showcase separate from the Inspiration gallery. Every entry links directly to its live website and highlights verified visual, typographic and interactive features without fabricated claims or outcomes.
+            Seventeen unique websites I have worked on, presented separately from the Inspiration gallery. Every entry links directly to its live website with verified visual previews where accessible.
           </p>
           <div className="hero-enter-delay-3 mt-8">
             <Link
