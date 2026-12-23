@@ -16,6 +16,12 @@ export interface WorkProject {
   image: string;
   description: string;
   highlights: string[];
+  role?: string;
+  workPerformed?: string;
+  objective?: string;
+  year?: string;
+  results?: string;
+  featuredCaseStudy?: boolean;
 }
 
 export const WORK_CATEGORIES: Array<"All" | WorkCategory> = [
@@ -36,7 +42,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "haadaddesign.com",
     industry: "Interior Design and Renovation",
     category: "Interior & Architecture",
-    image: "/work/haadad-studio.png",
+    image: "/work/haadad-studio.webp",
     description:
       "Warm, dark editorial interior design website built around a tiled photo mosaic behind a cream and terracotta serif headline.",
     highlights: [
@@ -53,7 +59,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "geeinterior.com",
     industry: "Interior Design",
     category: "Interior & Architecture",
-    image: "/work/gee-interior.png",
+    image: "/work/gee-interior.webp",
     description:
       "Deep navy luxury interior design website pairing expressive mixed serif and italic display typography with a framed hero photograph.",
     highlights: [
@@ -70,7 +76,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "ceremonycoffee.com",
     industry: "Coffee and E-commerce",
     category: "E-commerce & Product",
-    image: "/work/ceremony-coffee.png",
+    image: "/work/ceremony-coffee.webp",
     description:
       "Specialty coffee roaster and café storefront combining seasonal product storytelling, origin tasting notes and online ordering paths.",
     highlights: [
@@ -87,7 +93,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "porembarbershop.nl",
     industry: "Barbershop and Professional Services",
     category: "Services & Wellness",
-    image: "/work/porem-barbershop.png",
+    image: "/work/porem-barbershop.webp",
     description:
       "Conversion-focused barbershop website featuring street-level hero photography, transparent pricing and a two-tap booking card above the fold.",
     highlights: [
@@ -104,7 +110,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "sweetyicecream.com",
     industry: "Food and E-commerce",
     category: "E-commerce & Product",
-    image: "/work/sweety-ice-cream.png",
+    image: "/work/sweety-ice-cream.webp",
     description:
       "Playful, vibrant family-made mochi ice cream storefront framed by bold close-up product photography and crisp cobalt-blue retail navigation.",
     highlights: [
@@ -121,7 +127,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "pxr.law",
     industry: "Legal and Professional Services",
     category: "Services & Wellness",
-    image: "/work/pxr.png",
+    image: "/work/pxr.webp",
     description:
       "Contemporary legal advisory website pairing generous off-white space, oversized grotesque typography and soft highlighted headline accents.",
     highlights: [
@@ -138,7 +144,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "innerflow.es",
     industry: "Fitness and Wellness",
     category: "Services & Wellness",
-    image: "/work/inner-flow-studio.png",
+    image: "/work/inner-flow-studio.webp",
     description:
       "Barcelona gym and spa experience uniting atmospheric motion photography with clear pathways for Studio, Lifestyle, Timetable and Spa Treatments.",
     highlights: [
@@ -155,7 +161,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "krisztianeder.com",
     industry: "Photography and Creative Portfolio",
     category: "Creative & Portfolio",
-    image: "/work/krisztian-eder.png",
+    image: "/work/krisztian-eder.webp",
     description:
       "Ultra-minimal photographic portfolio anchored by numbered editorial plates, crisp serif contact details and expansive white gallery pacing.",
     highlights: [
@@ -172,7 +178,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "dixhectares.com",
     industry: "Skincare and E-commerce",
     category: "E-commerce & Product",
-    image: "/work/dix-hectares.png",
+    image: "/work/dix-hectares.webp",
     description:
       "Botanical skincare website crafted around sunlit estate photography, warm terracotta accents and an oversized classical serif wordmark.",
     highlights: [
@@ -189,7 +195,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "doubledimanche.fr",
     industry: "Restaurant and Hospitality",
     category: "Hospitality & Dining",
-    image: "/work/double-dimanche.png",
+    image: "/work/double-dimanche.webp",
     description:
       "Bold editorial restaurant website framing coastal photography between oversized black display lettering on a calm warm off-white canvas.",
     highlights: [
@@ -206,7 +212,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "hotelbellagrande.com",
     industry: "Hospitality and Hotels",
     category: "Hospitality & Dining",
-    image: "/work/hotel-bella-grande.png",
+    image: "/work/hotel-bella-grande.webp",
     description:
       "Boutique Copenhagen hotel experience pairing architectural facade photography, classical sculptural imagery and understated booking navigation.",
     highlights: [
@@ -223,7 +229,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "scullion.ie",
     industry: "Architecture",
     category: "Interior & Architecture",
-    image: "/work/scullion-architects.png",
+    image: "/work/scullion-architects.webp",
     description:
       "Minimalist Irish architecture practice presenting residential extensions and spatial studies inside a layered gallery grid against deep black.",
     highlights: [
@@ -240,7 +246,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "hardsun.com",
     industry: "Skincare and E-commerce",
     category: "E-commerce & Product",
-    image: "/work/hard-sun.png",
+    image: "/work/hard-sun.webp",
     description:
       "Editorial mineral SPF skincare storefront pairing tactile texture photography, clinical ingredient transparency and an interactive skin-tone switcher.",
     highlights: [
@@ -257,7 +263,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "malaproject.com",
     industry: "Restaurant and Hospitality",
     category: "Hospitality & Dining",
-    image: "/work/mala-project.png",
+    image: "/work/mala-project.webp",
     description:
       "Vibrant bilingual restaurant website combining expressive Chinese calligraphy, playful colour contrast and clear ordering and reservation links.",
     highlights: [
@@ -274,7 +280,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "jakobsencopenhagen.com",
     industry: "Furniture and Product Design",
     category: "E-commerce & Product",
-    image: "/work/jakobsen-copenhagen.png",
+    image: "/work/jakobsen-copenhagen.webp",
     description:
       "Copenhagen furniture and product design website anchored by warm lifestyle photography, Scandinavian restraint and a simple multilingual header.",
     highlights: [
@@ -291,7 +297,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "cenee-paris.com",
     industry: "Beauty and Cosmetics",
     category: "E-commerce & Product",
-    image: "/work/cenee.png",
+    image: "/work/cenee.webp",
     description:
       "Dermo-active beauty flagship uniting split full-bleed portrait and product photography with delicate serif typography and understated French retail navigation.",
     highlights: [
@@ -308,7 +314,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     displayUrl: "studiograpa.com",
     industry: "Interior Design and Architecture",
     category: "Interior & Architecture",
-    image: "/work/grapa-studio.png",
+    image: "/work/grapa-studio.webp",
     description:
       "Warm, serene interior architecture website using full-bleed residential photography, delicate inline navigation and subtle slide counters.",
     highlights: [

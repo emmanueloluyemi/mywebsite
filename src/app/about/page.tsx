@@ -4,26 +4,59 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import Reveal from "@/components/Reveal";
 import { CONSULTATIVE_PRINCIPLES, SKILL_GROUPS } from "@/data/site-content";
+import { OG_IMAGE_URL, SITE_URL, UPWORK_URL, canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: {
+    absolute: "About DIGIT STUDIO | Independent Digital Solutions Studio",
+  },
   description:
-    "Meet Emmanuel Oluyemi, founder of DIGIT STUDIO. Over four years of experience across digital design, web development, creative production and business problem solving.",
+    "Meet Emmanuel Oluyemi, founder of DIGIT STUDIO. Independent digital solutions combining website design, development, branding, creative video and practical business thinking.",
+  alternates: {
+    canonical: canonicalUrl("/about"),
+  },
+  openGraph: {
+    url: canonicalUrl("/about"),
+    title: "About DIGIT STUDIO | Independent Digital Solutions Studio",
+    description:
+      "Meet Emmanuel Oluyemi, founder of DIGIT STUDIO, working remotely with businesses to solve digital challenges clearly.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "About DIGIT STUDIO" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About DIGIT STUDIO | Independent Digital Solutions Studio",
+    description:
+      "Meet Emmanuel Oluyemi, founder of DIGIT STUDIO.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function AboutPage() {
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "About", item: canonicalUrl("/about") },
+    ],
+  };
+
   return (
     <StudioShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       {/* HERO */}
       <section className="bg-navy text-paper py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+          <p className="hero-enter text-xs font-semibold uppercase tracking-[0.16em] text-orange">
             About
           </p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          <h1 className="hero-enter-delay-1 mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
             Emmanuel Oluyemi, founder of DIGIT STUDIO.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
+          <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
             I combine design, technology and practical business thinking to help organisations communicate clearly and build stronger digital foundations.
           </p>
         </div>
@@ -44,8 +77,8 @@ export default function AboutPage() {
                     <dd className="mt-1 font-medium text-navy">Emmanuel Oluyemi</dd>
                   </div>
                   <div className="border-b border-line pb-4">
-                    <dt className="text-muted">Experience</dt>
-                    <dd className="mt-1 font-medium text-navy">Over four years</dd>
+                    <dt className="text-muted">Working model</dt>
+                    <dd className="mt-1 font-medium text-navy">Remote worldwide</dd>
                   </div>
                   <div className="border-b border-line pb-4">
                     <dt className="text-muted">Focus</dt>
@@ -57,13 +90,14 @@ export default function AboutPage() {
                     <dt className="text-muted">Profile</dt>
                     <dd className="mt-1">
                       <a
-                        href="https://www.upwork.com/freelancers/~01c06bedf0cb7cfed6"
+                        href={UPWORK_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-medium text-navy underline decoration-orange underline-offset-4 hover:text-orange"
                       >
                         Upwork profile
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </dd>
                   </div>
@@ -77,7 +111,7 @@ export default function AboutPage() {
                   Thoughtful execution grounded in genuine understanding.
                 </h2>
                 <p className="mt-6">
-                  Over the past four years, I have worked across digital design, website development, visual branding and creative production. Along the way, one observation stood out clearly: businesses rarely struggle because they lack access to digital tools. They struggle because it is hard to tell which decisions actually matter for their customers.
+                  Working across digital design, website development, visual branding and creative production, one observation stands out clearly: businesses rarely struggle because they lack access to digital tools. They struggle because it is hard to tell which decisions actually matter for their customers.
                 </p>
                 <p className="mt-5">
                   I built DIGIT STUDIO around a calmer, more consultative way of working. Before recommending a website build, a visual identity update or a content workflow, I take time to understand what the business is trying to accomplish and where friction currently sits.

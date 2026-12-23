@@ -64,7 +64,7 @@ export default function WorkShowcase() {
         </p>
       </div>
 
-      {/* Editorial Alternating Showcase keyed by filter for smooth re-entrance */}
+      {/* Editorial Alternating Showcase */}
       <div key={activeCategory} className="space-y-20 md:space-y-24">
         {filtered.map((project, idx) => {
           const isEven = idx % 2 === 0;
@@ -82,19 +82,17 @@ export default function WorkShowcase() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${project.name} (${project.displayUrl}) in a new tab`}
+                  aria-label={`Visit ${project.name} (${project.displayUrl}), opens in a new tab`}
                   className="relative block aspect-[16/9] w-full overflow-hidden border border-line bg-navy transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
                 >
-                  {project.image && (
-                    <Image
-                      src={project.image}
-                      alt={`Screenshot of ${project.name}`}
-                      fill
-                      priority
-                      sizes="100vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                  )}
+                  <Image
+                    src={project.image}
+                    alt={`Screenshot of ${project.name} website`}
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
                   <div
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     aria-hidden="true"
@@ -117,6 +115,7 @@ export default function WorkShowcase() {
                         className="work-title-link hover:text-orange"
                       >
                         {project.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </h2>
                     <p className="mt-4 text-base leading-relaxed text-navy/80">
@@ -125,6 +124,35 @@ export default function WorkShowcase() {
                   </div>
 
                   <div className="lg:col-span-6 space-y-6 lg:pl-8">
+                    {(project.role || project.workPerformed || project.year || project.results) && (
+                      <dl className="grid gap-3 border-t border-line pt-4 sm:grid-cols-2 text-xs text-navy/80">
+                        {project.role && (
+                          <div>
+                            <dt className="font-semibold uppercase tracking-[0.1em] text-muted">Role</dt>
+                            <dd className="mt-1">{project.role}</dd>
+                          </div>
+                        )}
+                        {project.year && (
+                          <div>
+                            <dt className="font-semibold uppercase tracking-[0.1em] text-muted">Year</dt>
+                            <dd className="mt-1">{project.year}</dd>
+                          </div>
+                        )}
+                        {project.workPerformed && (
+                          <div className="sm:col-span-2">
+                            <dt className="font-semibold uppercase tracking-[0.1em] text-muted">Work performed</dt>
+                            <dd className="mt-1">{project.workPerformed}</dd>
+                          </div>
+                        )}
+                        {project.results && (
+                          <div className="sm:col-span-2">
+                            <dt className="font-semibold uppercase tracking-[0.1em] text-muted">Outcome</dt>
+                            <dd className="mt-1">{project.results}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    )}
+
                     <ul className="grid gap-2.5 border-t border-line pt-4 sm:grid-cols-2 text-sm text-navy/85">
                       {project.highlights.map((h) => (
                         <li key={h} className="flex items-start gap-2.5">
@@ -144,6 +172,7 @@ export default function WorkShowcase() {
                     >
                       Visit Website ({project.displayUrl})
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </div>
                 </div>
@@ -166,38 +195,18 @@ export default function WorkShowcase() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${project.name} (${project.displayUrl}) in a new tab`}
+                  tabIndex={-1}
+                  aria-hidden="true"
                   className="relative block aspect-[16/10] w-full overflow-hidden border border-line bg-navy transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
                 >
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={`Screenshot of ${project.name}`}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col justify-between bg-navy p-8 text-paper transition-colors duration-300 group-hover:bg-navy-soft">
-                      <div className="flex items-center justify-between border-b border-line-dark pb-4 text-xs uppercase tracking-[0.16em] text-paper/65">
-                        <span>{project.industry}</span>
-                        <span>{project.displayUrl}</span>
-                      </div>
-                      <div className="my-auto py-4">
-                        <p className="font-display text-3xl sm:text-4xl text-paper">
-                          {project.name}
-                        </p>
-                        <p className="mt-3 text-xs uppercase tracking-[0.14em] text-orange">
-                          Preview unavailable in this network
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-between border-t border-line-dark pt-4 text-xs text-paper/75">
-                        <span>Open live website</span>
-                        <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
-                      </div>
-                    </div>
-                  )}
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                  />
                   <div
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     aria-hidden="true"
@@ -215,7 +224,7 @@ export default function WorkShowcase() {
               >
                 <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
                   <span className="text-orange">{project.category}</span>
-                  <span className="text-muted">•</span>
+                  <span className="text-muted" aria-hidden="true">•</span>
                   <span className="text-muted">{project.industry}</span>
                 </div>
 
@@ -227,12 +236,42 @@ export default function WorkShowcase() {
                     className="work-title-link hover:text-orange"
                   >
                     {project.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </h2>
 
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-navy/80">
                   {project.description}
                 </p>
+
+                {(project.role || project.workPerformed || project.year || project.results) && (
+                  <dl className="mt-4 grid gap-2 text-xs text-navy/80">
+                    {project.role && (
+                      <div>
+                        <dt className="inline font-semibold text-navy">Role: </dt>
+                        <dd className="inline">{project.role}</dd>
+                      </div>
+                    )}
+                    {project.year && (
+                      <div>
+                        <dt className="inline font-semibold text-navy">Year: </dt>
+                        <dd className="inline">{project.year}</dd>
+                      </div>
+                    )}
+                    {project.workPerformed && (
+                      <div>
+                        <dt className="inline font-semibold text-navy">Work performed: </dt>
+                        <dd className="inline">{project.workPerformed}</dd>
+                      </div>
+                    )}
+                    {project.results && (
+                      <div>
+                        <dt className="inline font-semibold text-navy">Outcome: </dt>
+                        <dd className="inline">{project.results}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
 
                 <ul className="mt-6 space-y-2 border-t border-line pt-5 text-xs sm:text-sm text-navy/85">
                   {project.highlights.map((h) => (
@@ -255,6 +294,7 @@ export default function WorkShowcase() {
                   >
                     Explore Live Website
                     <ArrowUpRight className="h-4 w-4 text-orange transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   <span className="text-xs text-muted">{project.displayUrl}</span>
                 </div>

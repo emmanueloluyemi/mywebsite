@@ -58,6 +58,11 @@ export default function SiteFooter() {
                   Frequently asked questions
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy" className="transition-colors hover:text-orange">
+                  Privacy policy
+                </Link>
+              </li>
             </ul>
           </div>
 

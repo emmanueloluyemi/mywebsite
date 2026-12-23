@@ -4,32 +4,84 @@ import { ArrowRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import Reveal from "@/components/Reveal";
 import { SERVICES } from "@/data/site-content";
+import { OG_IMAGE_URL, SITE_NAME, SITE_URL, canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: {
+    absolute: "Website Design, SEO, Branding & AI Video Services | DIGIT STUDIO",
+  },
   description:
-    "Explore the five digital service areas offered by DIGIT STUDIO, explained through the real business challenges each service addresses.",
+    "Website design and development, search engine optimisation, Google Business Profile optimisation, branding, AI video creation and digital marketing delivered remotely worldwide.",
+  alternates: {
+    canonical: canonicalUrl("/services"),
+  },
+  openGraph: {
+    url: canonicalUrl("/services"),
+    title: "Website Design, SEO, Branding & AI Video Services | DIGIT STUDIO",
+    description:
+      "Practical digital solutions matched to real business problems, delivered remotely for growing businesses.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "DIGIT STUDIO Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Design, SEO, Branding & AI Video Services | DIGIT STUDIO",
+    description:
+      "Practical digital solutions matched to real business problems.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function ServicesPage() {
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: canonicalUrl("/services") },
+        ],
+      },
+      {
+        "@type": "OfferCatalog",
+        name: `${SITE_NAME} Digital Services`,
+        url: canonicalUrl("/services"),
+        itemListElement: SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.summary,
+            provider: { "@id": `${SITE_URL}/#organization` },
+            areaServed: "Worldwide (remote)",
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <StudioShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+      />
       {/* HEADER */}
       <section className="bg-navy text-paper py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+          <p className="hero-enter text-xs font-semibold uppercase tracking-[0.16em] text-orange">
             Services
           </p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          <h1 className="hero-enter-delay-1 mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
             Practical solutions matched to real business problems.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
-            I do not sell predetermined packages. Below is how each area of work fits into a wider business problem, what is included and what cannot be guaranteed.
+          <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
+            I work remotely with businesses across markets, matching each engagement to what actually needs improvement rather than selling predetermined packages.
           </p>
 
           <nav
             aria-label="Service sections"
-            className="mt-12 flex flex-wrap gap-3 border-t border-line-dark pt-8"
+            className="hero-enter-delay-3 mt-12 flex flex-wrap gap-3 border-t border-line-dark pt-8"
           >
             {SERVICES.map((service) => (
               <a
@@ -37,7 +89,7 @@ export default function ServicesPage() {
                 href={`#${service.id}`}
                 className="rounded-full border border-paper/25 px-4 py-2 text-xs font-medium text-paper/85 transition-colors hover:border-orange hover:text-orange"
               >
-                {service.number}. {service.title}
+                {`${service.number}. ${service.title}`}
               </a>
             ))}
           </nav>
@@ -61,7 +113,7 @@ export default function ServicesPage() {
                   <div className="grid gap-12 lg:grid-cols-12">
                     <div className="lg:col-span-5">
                       <p className="text-xs font-semibold tracking-[0.16em] text-orange">
-                        Service {service.number}
+                        {`Service ${service.number}`}
                       </p>
                       <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-navy">
                         {service.title}
@@ -137,7 +189,7 @@ export default function ServicesPage() {
                           {service.process.map((step, i) => (
                             <li key={step} className="flex gap-3 text-sm leading-relaxed text-navy/80">
                               <span className="font-semibold text-orange tabular-nums">
-                                0{i + 1}
+                                {String(i + 1).padStart(2, "0")}
                               </span>
                               <span>{step}</span>
                             </li>
@@ -172,6 +224,34 @@ export default function ServicesPage() {
         })}
       </section>
 
+      {/* PRICING & SERVICE AREA GUIDANCE */}
+      <section className="bg-paper border-b border-line py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-2">
+          <div className="border-t border-line pt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
+              Pricing guidance
+            </p>
+            <h2 className="mt-3 font-display text-3xl text-navy">
+              Fees depend on project scope.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-navy/80">
+              Every business has different requirements, pages, content readiness and integrations. Rather than publishing arbitrary fixed packages, I prepare a clear written quotation after understanding what needs to be delivered.
+            </p>
+          </div>
+          <div className="border-t border-line pt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
+              Service area
+            </p>
+            <h2 className="mt-3 font-display text-3xl text-navy">
+              Working remotely across markets.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-navy/80">
+              DIGIT STUDIO operates remotely, supporting business owners via email and WhatsApp messaging across time zones. I do not claim a physical office where one is not maintained.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* BOTTOM CTA */}
       <section className="bg-navy text-paper py-20 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 md:px-10 lg:flex-row lg:items-center lg:justify-between">
@@ -180,11 +260,11 @@ export default function ServicesPage() {
               Not sure which service fits your situation?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-paper/75">
-              Tell me a little about what you are trying to improve. We can talk through the options honestly before committing to any paid work.
+              Tell me a little about what you are trying to improve. We can talk through the options honestly and prepare a quotation when paid work makes sense.
             </p>
           </div>
           <Link href="/contact" className="pill-btn pill-btn-primary shrink-0">
-            Discuss a project
+            Request a quotation
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

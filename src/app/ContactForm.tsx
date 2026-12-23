@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -13,15 +14,47 @@ const HELP_OPTIONS = [
   "Online reputation and reviews",
 ];
 
-const CONTACT_PREFERENCES = [
-  "Email reply",
-  "Upwork message",
-  "Either email or a scheduled call after reviewing",
-];
+const CONTACT_PREFERENCES = ["Email reply", "WhatsApp message"] as const;
+type ContactPreference = (typeof CONTACT_PREFERENCES)[number];
+
+const INTERNATIONAL_WHATSAPP_PATTERN = /^\+?[\d\s().-]{7,25}$/;
+
+function isValidInternationalNumber(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!INTERNATIONAL_WHATSAPP_PATTERN.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
 
 export default function ContactForm() {
   const [state, handleSubmit] = useForm("mbgypljz");
+  const [contactPreference, setContactPreference] =
+    useState<ContactPreference>("Email reply");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [whatsappError, setWhatsappError] = useState("");
+
+  const isWhatsApp = contactPreference === "WhatsApp message";
   const formErrors = state.errors?.getFormErrors() ?? [];
+
+  async function onFormSubmit(e: React.FormEvent<HTMLFormElement>) {
+    if (isWhatsApp) {
+      if (!whatsappNumber.trim()) {
+        e.preventDefault();
+        setWhatsappError("Please enter your WhatsApp number.");
+        return;
+      }
+      if (!isValidInternationalNumber(whatsappNumber)) {
+        e.preventDefault();
+        setWhatsappError(
+          "Please enter a valid international WhatsApp number including country code (7 to 15 digits)."
+        );
+        return;
+      }
+    }
+
+    setWhatsappError("");
+    await handleSubmit(e);
+  }
 
   if (state.succeeded) {
     return (
@@ -34,7 +67,9 @@ export default function ContactForm() {
         <div>
           <p className="font-semibold text-navy">Thank you. Your message has been sent.</p>
           <p className="mt-1.5 text-navy/80">
-            I will review what you shared and reply by your preferred contact method.
+            {isWhatsApp
+              ? "I will review what you shared and reply via WhatsApp message."
+              : "I will review what you shared and reply by email."}
           </p>
         </div>
       </div>
@@ -42,7 +77,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form
+      onSubmit={onFormSubmit}
+      action="https://formspree.io/f/mbgypljz"
+      method="POST"
+      className="space-y-6"
+    >
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block text-sm font-medium text-navy">
           Full name <span className="text-orange">*</span>
@@ -66,15 +106,14 @@ export default function ContactForm() {
         </label>
 
         <label className="block text-sm font-medium text-navy">
-          Business name <span className="text-orange">*</span>
+          Business name{" "}
+          <span className="font-normal text-muted">(optional)</span>
           <input
             className="editorial-field font-normal"
             id="businessName"
             name="businessName"
             type="text"
             autoComplete="organization"
-            required
-            minLength={2}
             maxLength={160}
             placeholder="Your business or organisation"
           />
@@ -153,7 +192,14 @@ export default function ContactForm() {
             id="contactPreference"
             name="contactPreference"
             required
-            defaultValue={CONTACT_PREFERENCES[0]}
+            value={contactPreference}
+            onChange={(e) => {
+              const next = e.target.value as ContactPreference;
+              setContactPreference(next);
+              if (next !== "WhatsApp message") {
+                setWhatsappError("");
+              }
+            }}
           >
             {CONTACT_PREFERENCES.map((option) => (
               <option key={option} value={option}>
@@ -162,6 +208,56 @@ export default function ContactForm() {
             ))}
           </select>
         </label>
+      </div>
+
+      {/* Conditional WhatsApp number field */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          isWhatsApp
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!isWhatsApp}
+      >
+        <div className="overflow-hidden">
+          <div className="pt-0.5">
+            <label className="block text-sm font-medium text-navy" htmlFor="whatsappNumber">
+              WhatsApp number <span className="text-orange">*</span>
+              <input
+                className="editorial-field font-normal"
+                id="whatsappNumber"
+                name={isWhatsApp ? "whatsappNumber" : undefined}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required={isWhatsApp}
+                disabled={!isWhatsApp}
+                value={whatsappNumber}
+                onChange={(e) => {
+                  setWhatsappNumber(e.target.value);
+                  if (whatsappError) setWhatsappError("");
+                }}
+                placeholder="Enter your WhatsApp number"
+                aria-invalid={Boolean(whatsappError)}
+                aria-describedby="whatsapp-helper"
+              />
+            </label>
+            <p id="whatsapp-helper" className="mt-2 text-xs leading-relaxed text-muted">
+              Include your country code (for example, +44, +1, +234). DIGIT STUDIO will reach out via WhatsApp messaging only, not voice calls.
+            </p>
+            {whatsappError && (
+              <p role="alert" className="mt-1.5 text-xs font-medium text-orange">
+                {whatsappError}
+              </p>
+            )}
+            <ValidationError
+              prefix="WhatsApp number"
+              field="whatsappNumber"
+              errors={state.errors}
+              className="mt-1.5 block text-xs text-orange"
+            />
+          </div>
+        </div>
       </div>
 
       <label className="block text-sm font-medium text-navy">

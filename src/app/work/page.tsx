@@ -3,16 +3,49 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import WorkShowcase from "@/components/WorkShowcase";
+import { OG_IMAGE_URL, SITE_URL, canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: {
+    absolute: "Website Design & Digital Projects | DIGIT STUDIO",
+  },
   description:
-    "Explore the dedicated DIGIT STUDIO Work showcase featuring 17 live websites across interior design, architecture, retail, hospitality, dining and healthcare.",
+    "Explore 17 live websites DIGIT STUDIO has worked on across interior design, architecture, e-commerce, hospitality, dining, wellness and professional services.",
+  alternates: {
+    canonical: canonicalUrl("/work"),
+  },
+  openGraph: {
+    url: canonicalUrl("/work"),
+    title: "Website Design & Digital Projects | DIGIT STUDIO",
+    description:
+      "Explore 17 live websites DIGIT STUDIO has worked on across diverse industries.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "DIGIT STUDIO Work" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Design & Digital Projects | DIGIT STUDIO",
+    description:
+      "Explore 17 live websites DIGIT STUDIO has worked on across diverse industries.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function WorkPage() {
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Work", item: canonicalUrl("/work") },
+    ],
+  };
+
   return (
     <StudioShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <section className="bg-navy text-paper py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <p className="hero-enter inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange">
@@ -23,7 +56,7 @@ export default function WorkPage() {
             Work
           </h1>
           <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
-            Seventeen unique websites I have worked on, presented separately from the Inspiration gallery. Every entry links directly to its live website with verified visual previews where accessible.
+            Seventeen unique websites I have worked on, presented separately from the Inspiration gallery. Every entry links directly to its live website with verified screenshots.
           </p>
           <div className="hero-enter-delay-3 mt-8">
             <Link

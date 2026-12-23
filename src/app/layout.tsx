@@ -1,5 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import Script from "next/script";
+import {
+  CONTACT_EMAIL,
+  FOUNDER_NAME,
+  LOGO_URL,
+  OG_IMAGE_URL,
+  SITE_NAME,
+  SITE_URL,
+  UPWORK_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -16,35 +26,79 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://digit-studio-three.vercel.app";
+export const viewport: Viewport = {
+  themeColor: "#0F1D36",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "DIGIT STUDIO | Creative and Digital Solutions by Emmanuel Oluyemi",
+    default: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
     template: "%s | DIGIT STUDIO",
   },
   description:
-    "Thoughtful digital solutions for businesses looking to strengthen their online presence, communicate their value and create better experiences for their customers.",
+    "Independent digital solutions studio founded by Emmanuel Oluyemi. Website design, custom development, SEO, Google Business Profile optimisation, branding and AI video for growing businesses.",
+  keywords: [
+    "website design and development",
+    "small business website design",
+    "custom website development",
+    "website redesign",
+    "search engine optimisation",
+    "local search optimisation",
+    "Google Business Profile optimisation",
+    "branding and graphic design",
+    "AI video creation",
+    "digital solutions for growing businesses",
+  ],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: siteUrl,
-    siteName: "DIGIT STUDIO",
-    title: "DIGIT STUDIO | Helping business owners get found and build trust online",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
     description:
-      "Independent creative and digital solutions studio founded by Emmanuel Oluyemi. Consultative strategy, web design, branding, creative video and curated digital inspiration.",
+      "Helping business owners get found and build trust online. Thoughtful website design, development, SEO, branding and AI video solutions.",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "DIGIT STUDIO — Helping business owners get found and build trust online",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DIGIT STUDIO | Emmanuel Oluyemi",
+    title: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
     description:
-      "Thoughtful digital solutions for businesses looking to strengthen their online presence and communicate their value.",
+      "Independent digital solutions studio founded by Emmanuel Oluyemi. Website design, SEO, branding and AI video.",
+    images: [OG_IMAGE_URL],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -53,20 +107,50 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "DIGIT STUDIO",
-    url: siteUrl,
-    email: "oluyemiemmanuel21@gmail.com",
-    founder: {
-      "@type": "Person",
-      name: "Emmanuel Oluyemi",
-      jobTitle: "Founder and Digital Solutions Consultant",
-    },
-    description:
-      "DIGIT STUDIO helps businesses identify and solve digital challenges through thoughtful strategy, creative execution and practical digital solutions.",
-    sameAs: ["https://www.upwork.com/freelancers/~01c06bedf0cb7cfed6"],
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: LOGO_URL,
+        image: OG_IMAGE_URL,
+        email: CONTACT_EMAIL,
+        founder: {
+          "@type": "Person",
+          name: FOUNDER_NAME,
+          jobTitle: "Founder and Digital Solutions Consultant",
+          sameAs: [UPWORK_URL],
+        },
+        description:
+          "Independent creative and digital solutions studio helping businesses strengthen their online presence through website design, development, SEO, branding and AI video creation.",
+        areaServed: "Worldwide (remote)",
+        serviceType: [
+          "Website design and development",
+          "Search engine optimisation",
+          "Google Business Profile optimisation",
+          "Branding and graphic design",
+          "AI video and creative production",
+          "Digital marketing and social media",
+          "Online reputation and review management",
+        ],
+        sameAs: [UPWORK_URL],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        inLanguage: "en-GB",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+    ],
   };
 
   return (
@@ -77,6 +161,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        {cfToken ? (
+          <Script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfToken })}
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

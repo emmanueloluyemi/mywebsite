@@ -3,26 +3,59 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import Reveal from "@/components/Reveal";
-import { CONSULTATIVE_PRINCIPLES, PROCESS_STAGES } from "@/data/site-content";
+import { PROCESS_STAGES } from "@/data/site-content";
+import { OG_IMAGE_URL, SITE_URL, canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "My Process",
+  title: {
+    absolute: "How I Work & Consultative Process | DIGIT STUDIO",
+  },
   description:
-    "How DIGIT STUDIO approaches business problems through a transparent seven-stage consultative process from understanding to delivery.",
+    "How DIGIT STUDIO approaches digital projects through a transparent seven-stage consultative process, from understanding business objectives to delivery.",
+  alternates: {
+    canonical: canonicalUrl("/process"),
+  },
+  openGraph: {
+    url: canonicalUrl("/process"),
+    title: "How I Work & Consultative Process | DIGIT STUDIO",
+    description:
+      "Seven transparent stages from understanding your business challenge to delivering the agreed solution.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "DIGIT STUDIO Process" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How I Work & Consultative Process | DIGIT STUDIO",
+    description:
+      "Seven transparent stages from understanding your business challenge to delivery.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function ProcessPage() {
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Process", item: canonicalUrl("/process") },
+    ],
+  };
+
   return (
     <StudioShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <section className="bg-navy text-paper py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+          <p className="hero-enter text-xs font-semibold uppercase tracking-[0.16em] text-orange">
             My process
           </p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          <h1 className="hero-enter-delay-1 mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
             Understanding the problem comes before recommending the solution.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
+          <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
             Rather than jumping straight into design files or price lists, I follow a structured seven-stage approach so every recommendation is grounded in your actual business needs.
           </p>
         </div>
@@ -56,28 +89,17 @@ export default function ProcessPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="bg-paper-deep py-20 md:py-24 border-t border-line">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
-              Commitments
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-muted">
+              Want to read more about the principles behind how DIGIT STUDIO operates?
             </p>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-normal text-navy">
-              Clear expectations from the first message.
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {CONSULTATIVE_PRINCIPLES.map((item) => (
-              <div key={item.title} className="border-t border-line pt-6">
-                <h3 className="font-display text-xl text-navy">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-navy/75">
-                  {item.body}
-                </p>
-              </div>
-            ))}
+            <Link
+              href="/about"
+              className="editorial-underline text-sm font-semibold text-navy hover:text-orange"
+            >
+              Read working principles on About
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

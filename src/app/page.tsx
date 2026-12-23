@@ -1,17 +1,45 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import Reveal from "@/components/Reveal";
-import { INSPIRATION_SITES } from "@/data/inspiration";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import { WORK_PROJECTS } from "@/data/work-projects";
 import {
   BUSINESS_PROBLEMS,
   PROCESS_STAGES,
   SERVICES,
 } from "@/data/site-content";
+import { OG_IMAGE_URL, canonicalUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
+  description:
+    "Independent digital solutions studio founded by Emmanuel Oluyemi. Website design, custom development, SEO, Google Business Profile optimisation, branding and AI video.",
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
+  openGraph: {
+    url: canonicalUrl("/"),
+    title: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
+    description:
+      "Helping business owners get found and build trust online through thoughtful website design, development, SEO, branding and AI video.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "DIGIT STUDIO" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Design, Development & Digital Solutions | DIGIT STUDIO",
+    description:
+      "Helping business owners get found and build trust online.",
+    images: [OG_IMAGE_URL],
+  },
+};
 
 export default function HomePage() {
-  const featured = INSPIRATION_SITES.filter((s) => s.featured).slice(0, 6);
+  const featuredWork = WORK_PROJECTS.filter((p) =>
+    ["haadad-studio", "gee-interior", "porem-barbershop"].includes(p.id)
+  );
 
   return (
     <StudioShell>
@@ -66,6 +94,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* VERIFIED PRINCIPLES & WORKING MODEL STRIP */}
+      <section className="bg-paper-deep border-b border-line py-8">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 text-sm md:grid-cols-3 md:px-10">
+          <div className="flex items-start gap-3">
+            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-orange" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-navy">Remote worldwide</p>
+              <p className="mt-0.5 text-muted">
+                Supporting growing businesses remotely across time zones.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-orange" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-navy">Email &amp; WhatsApp messaging</p>
+              <p className="mt-0.5 text-muted">
+                Clear written communication without forced sales calls.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-orange" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-navy">Verified Upwork profile</p>
+              <p className="mt-0.5 text-muted">
+                <a
+                  href="https://www.upwork.com/freelancers/~01c06bedf0cb7cfed6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-orange underline-offset-4 hover:text-orange"
+                >
+                  View profile and history
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* INTRODUCTION */}
       <section className="bg-paper py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -88,7 +157,7 @@ export default function HomePage() {
                     Every business has different objectives, customers and practical constraints. A website redesign, a branding update or a video campaign only works when it solves a real problem rather than following a predetermined package.
                   </p>
                   <p>
-                    With over four years of experience across digital design, web development and creative production, I work alongside business owners to identify what genuinely needs attention and implement clear, dependable solutions when professional support is required.
+                    I work alongside business owners to identify what genuinely needs attention and implement clear, dependable solutions across website design, development, SEO, branding and AI video creation.
                   </p>
                 </div>
                 <div className="mt-10">
@@ -106,45 +175,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WEBSITE INSPIRATION / SELECTED DIGITAL EXPERIENCES */}
+      {/* SELECTED WORK PREVIEW (3 GENUINE WORK PROJECTS) */}
       <section className="bg-paper-deep py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col gap-6 border-b border-line pb-10 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
-                  Curated references
+                  Selected work
                 </p>
                 <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.02em] text-navy">
-                  Website Inspiration / Selected Digital Experiences
+                  Recent websites across industries.
                 </h2>
               </div>
-              <Link href="/inspiration" className="pill-btn pill-btn-outline-dark shrink-0">
-                View all 17 websites
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/work" className="pill-btn pill-btn-outline-dark shrink-0">
+                  View all 17 projects
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
-              An editorial gallery of verified, publicly accessible websites that demonstrate thoughtful art direction, typography and front-end execution. These are external design references and are not DIGIT STUDIO client projects, partnerships or previous work.
-            </p>
           </Reveal>
 
-          {/* Asymmetrical Showcase */}
           <div className="mt-14 space-y-20">
-            {featured[0] && (
+            {featuredWork[0] && (
               <Reveal>
                 <article className="group grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-7">
                     <a
-                      href={featured[0].url}
+                      href={featuredWork[0].url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      tabIndex={-1}
+                      aria-hidden="true"
                       className="relative block aspect-[16/10] w-full overflow-hidden border border-line bg-navy"
                     >
                       <Image
-                        src={featured[0].image}
-                        alt={`Screenshot of the live ${featured[0].name} website`}
+                        src={featuredWork[0].image}
+                        alt=""
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 58vw"
@@ -154,34 +222,36 @@ export default function HomePage() {
                   </div>
                   <div className="lg:col-span-5 lg:pl-6">
                     <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em]">
-                      <span className="text-orange">{featured[0].industry}</span>
-                      <span className="text-muted">•</span>
+                      <span className="text-orange">{featuredWork[0].industry}</span>
+                      <span className="text-muted" aria-hidden="true">•</span>
                       <span className="text-muted lowercase tracking-normal font-medium">
-                        {featured[0].displayUrl}
+                        {featuredWork[0].displayUrl}
                       </span>
                     </div>
                     <h3 className="mt-4 font-display text-3xl sm:text-4xl text-navy">
                       <a
-                        href={featured[0].url}
+                        href={featuredWork[0].url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-orange transition-colors"
                       >
-                        {featured[0].name}
+                        {featuredWork[0].name}
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </h3>
                     <p className="mt-5 text-base leading-relaxed text-navy/80">
-                      {featured[0].description}
+                      {featuredWork[0].description}
                     </p>
                     <div className="mt-7">
                       <a
-                        href={featured[0].url}
+                        href={featuredWork[0].url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="editorial-underline text-sm font-semibold text-navy hover:text-orange"
                       >
-                        Explore Website
+                        Visit Website
                         <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
+                        <span className="sr-only"> {featuredWork[0].name} (opens in a new tab)</span>
                       </a>
                     </div>
                   </div>
@@ -190,18 +260,20 @@ export default function HomePage() {
             )}
 
             <div className="grid gap-12 lg:grid-cols-2">
-              {featured.slice(1, 3).map((site, idx) => (
-                <Reveal key={site.id} delayMs={idx * 80}>
+              {featuredWork.slice(1, 3).map((project, idx) => (
+                <Reveal key={project.id} delayMs={idx * 80}>
                   <article className="group flex h-full flex-col">
                     <a
-                      href={site.url}
+                      href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      tabIndex={-1}
+                      aria-hidden="true"
                       className="relative block aspect-[16/10] w-full overflow-hidden border border-line bg-navy"
                     >
                       <Image
-                        src={site.image}
-                        alt={`Screenshot of the live ${site.name} website`}
+                        src={project.image}
+                        alt=""
                         fill
                         loading="lazy"
                         sizes="(max-width: 1024px) 100vw, 48vw"
@@ -210,146 +282,35 @@ export default function HomePage() {
                     </a>
                     <div className="mt-6 flex flex-1 flex-col">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.12em]">
-                        <span className="text-orange">{site.industry}</span>
+                        <span className="text-orange">{project.industry}</span>
                         <span className="text-muted lowercase tracking-normal font-medium">
-                          {site.displayUrl}
+                          {project.displayUrl}
                         </span>
                       </div>
                       <h3 className="mt-3 font-display text-3xl text-navy">
                         <a
-                          href={site.url}
+                          href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="hover:text-orange transition-colors"
                         >
-                          {site.name}
+                          {project.name}
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       </h3>
                       <p className="mt-3 text-base leading-relaxed text-navy/80 flex-1">
-                        {site.description}
+                        {project.description}
                       </p>
                       <div className="mt-6 border-t border-line pt-4">
                         <a
-                          href={site.url}
+                          href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="editorial-underline text-sm font-semibold text-navy hover:text-orange transition-colors"
                         >
-                          Explore Website
+                          Visit Website
                           <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-
-            {featured[3] && (
-              <Reveal>
-                <article className="group grid gap-8 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-5 lg:pr-6 order-2 lg:order-1">
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em]">
-                      <span className="text-orange">{featured[3].industry}</span>
-                      <span className="text-muted">•</span>
-                      <span className="text-muted lowercase tracking-normal font-medium">
-                        {featured[3].displayUrl}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-3xl sm:text-4xl text-navy">
-                      <a
-                        href={featured[3].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-orange transition-colors"
-                      >
-                        {featured[3].name}
-                      </a>
-                    </h3>
-                    <p className="mt-5 text-base leading-relaxed text-navy/80">
-                      {featured[3].description}
-                    </p>
-                    <div className="mt-7">
-                      <a
-                        href={featured[3].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="editorial-underline text-sm font-semibold text-navy hover:text-orange"
-                      >
-                        Explore Website
-                        <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                  <div className="lg:col-span-7 order-1 lg:order-2">
-                    <a
-                      href={featured[3].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative block aspect-[16/10] w-full overflow-hidden border border-line bg-navy"
-                    >
-                      <Image
-                        src={featured[3].image}
-                        alt={`Screenshot of the live ${featured[3].name} website`}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                      />
-                    </a>
-                  </div>
-                </article>
-              </Reveal>
-            )}
-
-            <div className="grid gap-12 lg:grid-cols-2">
-              {featured.slice(4, 6).map((site, idx) => (
-                <Reveal key={site.id} delayMs={idx * 80}>
-                  <article className="group flex h-full flex-col">
-                    <a
-                      href={site.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative block aspect-[16/10] w-full overflow-hidden border border-line bg-navy"
-                    >
-                      <Image
-                        src={site.image}
-                        alt={`Screenshot of the live ${site.name} website`}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 1024px) 100vw, 48vw"
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                      />
-                    </a>
-                    <div className="mt-6 flex flex-1 flex-col">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.12em]">
-                        <span className="text-orange">{site.industry}</span>
-                        <span className="text-muted lowercase tracking-normal font-medium">
-                          {site.displayUrl}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 font-display text-3xl text-navy">
-                        <a
-                          href={site.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-orange transition-colors"
-                        >
-                          {site.name}
-                        </a>
-                      </h3>
-                      <p className="mt-3 text-base leading-relaxed text-navy/80 flex-1">
-                        {site.description}
-                      </p>
-                      <div className="mt-6 border-t border-line pt-4">
-                        <a
-                          href={site.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-underline text-sm font-semibold text-navy hover:text-orange transition-colors"
-                        >
-                          Explore Website
-                          <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
+                          <span className="sr-only"> {project.name} (opens in a new tab)</span>
                         </a>
                       </div>
                     </div>
@@ -358,8 +319,24 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+
+          <div className="mt-14 border-t border-line pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted">
+              Looking for curated external websites we admire for design and engineering?
+            </p>
+            <Link
+              href="/inspiration"
+              className="editorial-underline text-sm font-semibold text-navy hover:text-orange shrink-0"
+            >
+              Browse the Inspiration gallery
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
+
+      {/* VERIFIED PUBLISHED UPWORK TESTIMONIALS */}
+      <TestimonialsSection />
 
       {/* PROBLEMS I HELP BUSINESSES SOLVE */}
       <section className="bg-paper py-24 md:py-32">

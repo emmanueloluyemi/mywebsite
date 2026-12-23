@@ -96,12 +96,13 @@ export default function InspirationGallery() {
                   href={site.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Explore ${site.name} (${site.displayUrl}) in a new tab`}
+                  tabIndex={-1}
+                  aria-hidden="true"
                   className={`relative block w-full overflow-hidden border border-line bg-navy ${aspectClass}`}
                 >
                   <Image
                     src={site.image}
-                    alt={`Screenshot of the live ${site.name} website`}
+                    alt=""
                     fill
                     loading={idx < 2 ? "eager" : "lazy"}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 55vw"
@@ -125,14 +126,7 @@ export default function InspirationGallery() {
                   </div>
 
                   <h2 className="mt-2.5 font-display text-2xl sm:text-3xl leading-tight text-navy">
-                    <a
-                      href={site.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition-colors hover:text-orange"
-                    >
-                      {site.name}
-                    </a>
+                    {site.name}
                   </h2>
 
                   <p className="mt-3 text-sm leading-relaxed text-navy/80 flex-1">
@@ -148,6 +142,10 @@ export default function InspirationGallery() {
                     >
                       Explore Website
                       <ArrowUpRight className="h-4 w-4 text-orange transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                      <span className="sr-only">
+                        {" "}
+                        {site.name} ({site.displayUrl}, opens in a new tab)
+                      </span>
                     </a>
                     <span className="text-[11px] text-muted">
                       External reference

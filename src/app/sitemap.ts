@@ -1,23 +1,25 @@
 import type { MetadataRoute } from "next";
+import { canonicalUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://digit-studio-three.vercel.app";
+  const lastModified = new Date("2026-12-23T00:00:00.000Z");
 
-  const coreRoutes = [
-    "",
-    "/work",
-    "/inspiration",
-    "/services",
-    "/about",
-    "/process",
-    "/faq",
-    "/contact",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.8,
+  const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
+    { path: "/", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/work", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/inspiration", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/process", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
+  ];
+
+  return routes.map((route) => ({
+    url: canonicalUrl(route.path),
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
-
-  return coreRoutes;
 }

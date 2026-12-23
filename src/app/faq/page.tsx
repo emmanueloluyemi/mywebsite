@@ -4,26 +4,74 @@ import { ArrowRight } from "lucide-react";
 import StudioShell from "@/components/StudioShell";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FAQ_ITEMS } from "@/data/site-content";
+import { OG_IMAGE_URL, SITE_URL, canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: {
+    absolute: "Frequently Asked Questions | DIGIT STUDIO",
+  },
   description:
-    "Honest, straightforward answers to common questions about working with DIGIT STUDIO, timelines, security, payments and realistic expectations.",
+    "Straightforward answers on website redesigns, pricing guidance, remote collaboration, timelines, platform access, payments and realistic expectations.",
+  alternates: {
+    canonical: canonicalUrl("/faq"),
+  },
+  openGraph: {
+    url: canonicalUrl("/faq"),
+    title: "Frequently Asked Questions | DIGIT STUDIO",
+    description:
+      "Clear answers on working with DIGIT STUDIO, timelines, platform access and realistic expectations.",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "DIGIT STUDIO FAQ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Frequently Asked Questions | DIGIT STUDIO",
+    description:
+      "Clear answers on working with DIGIT STUDIO.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function FaqPage() {
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "FAQ", item: canonicalUrl("/faq") },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <StudioShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <section className="bg-navy text-paper py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+          <p className="hero-enter text-xs font-semibold uppercase tracking-[0.16em] text-orange">
             Frequently asked questions
           </p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+          <h1 className="hero-enter-delay-1 mt-5 max-w-4xl font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
             Straightforward answers before you get in touch.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
-            Clear expectations save time on both sides. Here is how I approach advice, existing websites, platform access, fees and project results.
+          <p className="hero-enter-delay-2 mt-7 max-w-2xl text-lg leading-relaxed text-paper/80">
+            Clear expectations save time on both sides. Here is how I approach advice, existing websites, platform access, scope-based fees and project outcomes.
           </p>
         </div>
       </section>
