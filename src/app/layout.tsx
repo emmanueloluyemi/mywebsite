@@ -65,6 +65,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
+  verification: {
+    google: "Ti3DO3R9Rdn8Ky-FITojXXM-k9hlPZ-Dk2IOkTa57vQ",
+  },
   openGraph: {
     type: "website",
     locale: "en_GB",
