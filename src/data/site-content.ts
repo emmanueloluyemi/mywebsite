@@ -39,7 +39,7 @@ export const CONSULTATIVE_PRINCIPLES = [
   },
   {
     title: "Value before sales",
-    body: "An initial conversation is not a trap designed to push a package. I am happy to share practical observations, including straightforward improvements you can carry out yourself.",
+    body: "An initial conversation is a straightforward opportunity to discuss your objectives and priorities. I am happy to share practical observations, including improvements your team can implement directly.",
   },
   {
     title: "Honest recommendations",

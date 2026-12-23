@@ -7,7 +7,7 @@ import {
   CONTACT_EMAIL,
   OG_IMAGE_URL,
   SITE_URL,
-  UPWORK_URL,
+  SOCIAL_PROFILES,
   canonicalUrl,
 } from "@/lib/site";
 
@@ -86,18 +86,24 @@ export default function ContactPage() {
 
               <div className="border-t border-line pt-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
-                  Upwork
+                  Profiles
                 </p>
-                <a
-                  href={UPWORK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-base font-medium text-navy underline decoration-navy/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange"
-                >
-                  View my Upwork profile
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-orange" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                <ul className="mt-3 space-y-2.5">
+                  {SOCIAL_PROFILES.map((profile) => (
+                    <li key={profile.label}>
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-base font-medium text-navy underline decoration-navy/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange"
+                      >
+                        {profile.label}
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-orange" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="border-t border-line pt-6 text-sm leading-relaxed text-navy/80 space-y-3">

@@ -8,6 +8,7 @@ import {
   OG_IMAGE_URL,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_PROFILES,
   UPWORK_URL,
 } from "@/lib/site";
 import "./globals.css";
@@ -127,7 +128,7 @@ export default function RootLayout({
           "@type": "Person",
           name: FOUNDER_NAME,
           jobTitle: "Founder and Digital Solutions Consultant",
-          sameAs: [UPWORK_URL],
+          sameAs: SOCIAL_PROFILES.map((p) => p.href),
         },
         description:
           "Independent creative and digital solutions studio helping businesses strengthen their online presence through website design, development, SEO, branding and AI video creation.",
@@ -141,7 +142,7 @@ export default function RootLayout({
           "Digital marketing and social media",
           "Online reputation and review management",
         ],
-        sameAs: [UPWORK_URL],
+        sameAs: SOCIAL_PROFILES.map((p) => p.href),
       },
       {
         "@type": "WebSite",

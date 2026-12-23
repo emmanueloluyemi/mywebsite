@@ -1,9 +1,9 @@
-export interface ClientTestimonial {
+export interface UpworkReview {
   id: string;
   rating: number;
   ratingLabel: string;
   project: string;
-  category: string;
+  category: "AI Video Production";
   date: string;
   platform: "Upwork";
   quote: string;
@@ -11,15 +11,49 @@ export interface ClientTestimonial {
   published: boolean;
 }
 
+export interface WebsiteTestimonial {
+  id: string;
+  clientName: string;
+  project: string;
+  category: "Website Design & Development";
+  quote: string;
+  published: boolean;
+}
+
 /**
- * Published public Upwork reviews only.
- * Exact client wording is preserved verbatim — do not shorten or rewrite.
- *
- * NOTE: A fourth piece of feedback from a private Upwork conversation
- * (VELTRIX / Younes) is intentionally kept unpublished and must NOT be
- * added to public rendering until explicit client permission is obtained.
+ * 1. Direct website-client testimonials (no star ratings or surnames invented).
+ * Exact client wording preserved verbatim.
  */
-export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
+export const WEBSITE_TESTIMONIALS: WebsiteTestimonial[] = [
+  {
+    id: "website-samuel",
+    clientName: "Samuel",
+    project: "Business Website",
+    category: "Website Design & Development",
+    quote:
+      "Emmanuel and the Digit Studio team went beyond design, translating my business needs into a website that communicates clearly, builds trust, and drives conversions. Exceptional attention to detail!",
+    published: true,
+  },
+  {
+    id: "website-kadijah",
+    clientName: "Kadijah",
+    project: "Studio Photography Portfolio Website",
+    category: "Website Design & Development",
+    quote:
+      "Honestly, I really love the great work you did on my website. The design looks stunning, everything is properly arranged, and the website looks professional and easy to navigate. You paid attention to the little details, and I really appreciate that. I'm very satisfied with the outcome. Keep up the great work.",
+    published: true,
+  },
+];
+
+/**
+ * 2. Published public Upwork reviews (AI video projects).
+ * Exact client wording preserved verbatim.
+ *
+ * NOTE: A private Upwork conversation with Younes (VELTRIX — four
+ * German-language vertical video advertisements) is intentionally kept
+ * unpublished and must NOT be added to public rendering without permission.
+ */
+export const UPWORK_REVIEWS: UpworkReview[] = [
   {
     id: "upwork-short-form-ai-videos",
     rating: 5,
@@ -61,6 +95,10 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
   },
 ];
 
-export const PUBLISHED_TESTIMONIALS = CLIENT_TESTIMONIALS.filter(
+export const PUBLISHED_WEBSITE_TESTIMONIALS = WEBSITE_TESTIMONIALS.filter(
+  (item) => item.published
+);
+
+export const PUBLISHED_UPWORK_REVIEWS = UPWORK_REVIEWS.filter(
   (item) => item.published
 );

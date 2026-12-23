@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  FOUNDER_NAME,
+  SITE_NAME,
+  SOCIAL_PROFILES,
+} from "@/lib/site";
 
 export default function SiteFooter() {
   const year = 2026;
@@ -74,23 +80,30 @@ export default function SiteFooter() {
               <div>
                 <p className="text-paper/55">Email</p>
                 <a
-                  href="mailto:oluyemiemmanuel21@gmail.com"
-                  className="mt-1 inline-block text-base text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="mt-1 inline-block text-base text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange break-all"
                 >
-                  oluyemiemmanuel21@gmail.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
               <div>
-                <p className="text-paper/55">Upwork</p>
-                <a
-                  href="https://www.upwork.com/freelancers/~01c06bedf0cb7cfed6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 text-base text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange"
-                >
-                  View my Upwork profile
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                <p className="text-paper/55">Profiles</p>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                  {SOCIAL_PROFILES.map((profile) => (
+                    <li key={profile.label}>
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-base text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:text-orange hover:decoration-orange"
+                      >
+                        {profile.label}
+                        <ArrowUpRight className="h-4 w-4 text-orange" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="pt-2">
                 <Link href="/contact" className="pill-btn pill-btn-outline-light">
@@ -102,7 +115,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-line-dark pt-8 text-xs text-paper/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} DIGIT STUDIO. Emmanuel Oluyemi. All rights reserved.</p>
+          <p>© {year} {SITE_NAME}. {FOUNDER_NAME}. All rights reserved.</p>
           <p>
             Work and Inspiration are maintained as separate collections.
           </p>

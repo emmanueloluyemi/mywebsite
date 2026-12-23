@@ -224,29 +224,18 @@ export default function ServicesPage() {
         })}
       </section>
 
-      {/* PRICING & SERVICE AREA GUIDANCE */}
-      <section className="bg-paper border-b border-line py-20 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-2">
-          <div className="border-t border-line pt-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
-              Pricing guidance
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-navy">
-              Fees depend on project scope.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-navy/80">
-              Every business has different requirements, pages, content readiness and integrations. Rather than publishing arbitrary fixed packages, I prepare a clear written quotation after understanding what needs to be delivered.
-            </p>
-          </div>
-          <div className="border-t border-line pt-6">
+      {/* SERVICE AREA */}
+      <section className="bg-paper border-b border-line py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <div className="max-w-2xl border-t border-line pt-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
               Service area
             </p>
             <h2 className="mt-3 font-display text-3xl text-navy">
-              Working remotely across markets.
+              Working remotely with businesses across markets.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-navy/80">
-              DIGIT STUDIO operates remotely, supporting business owners via email and WhatsApp messaging across time zones. I do not claim a physical office where one is not maintained.
+            <p className="mt-3 text-base leading-relaxed text-navy/80">
+              DIGIT STUDIO operates remotely, supporting business owners via email and WhatsApp messaging across time zones.
             </p>
           </div>
         </div>
